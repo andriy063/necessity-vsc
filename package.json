@@ -1,0 +1,123 @@
+{
+  "name": "necessity-vsc",
+  "displayName": "NecessityVSC",
+  "description": "Essential utilities: Custom format on save, selection counting, and QoL tweaks.",
+  "version": "0.0.1",
+  "publisher": "andriy063",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andriy063/necessity-vscode.git"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "FTP Extension Settings",
+      "properties": {
+        "necessity-vsc.config": {
+          "type": "object",
+          "default": {
+            "no_format_on_save": false,
+            "allowed_extensions": [
+              "js",
+              "html",
+              "php"
+            ]
+          },
+          "description": "JSON configuration"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "necessity-vsc.reload",
+        "title": "Reload extensions",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "necessity-vsc.open_settings",
+        "title": "Settings",
+        "icon": "$(settings)"
+      },
+      {
+        "command": "necessity-vsc.formatSelectionSingleLine",
+        "title": "To Single Line"
+      },
+      {
+        "command": "necessity-vsc.reduceSelectionSpaces",
+        "title": "Reduce Multiple Spaces"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "icon": "./res/images/logo.png",
+          "id": "necessity_vsc",
+          "name": "NecessityVSC",
+          "priority": 101
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "necessity-vsc.reload",
+          "when": "view == necessity_vsc",
+          "group": "navigation"
+        },
+        {
+          "command": "necessity-vsc.open_settings",
+          "when": "view == necessity_vsc",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [],
+      "editor/context": [
+        {
+          "command": "necessity-vsc.formatSelectionSingleLine",
+          "group": "1_modification",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "necessity-vsc.reduceSelectionSpaces",
+          "group": "1_modification",
+          "when": "editorHasSelection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "eslint": "^10.0.0",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@prettier/plugin-php": "^0.24.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.8.2"
+  }
+}
